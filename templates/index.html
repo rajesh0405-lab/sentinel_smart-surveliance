@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1018">
+  <title>Sentinel — Smart Surveillance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-mark"><i class="bi bi-eye-fill"></i></span>
+        <span><b>SENTINEL</b><small>VISION INTELLIGENCE</small></span>
+      </a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><i class="bi bi-grid-1x2-fill"></i>Dashboard</button>
+        <button class="nav-item" data-page="live"><i class="bi bi-camera-video-fill"></i>Live surveillance<span class="live-dot"></span></button>
+        <div class="nav-caption nav-section">COMPUTER VISION</div>
+        <button class="nav-item" data-page="processing"><i class="bi bi-sliders2"></i>Image processing</button>
+        <button class="nav-item" data-page="segmentation"><i class="bi bi-bounding-box"></i>Image segmentation</button>
+        <button class="nav-item" data-page="features"><i class="bi bi-grid-3x3-gap-fill"></i>Feature extraction</button>
+        <button class="nav-item" data-page="faces"><i class="bi bi-person-bounding-box"></i>Face detection</button>
+        <button class="nav-item" data-page="objects"><i class="bi bi-crosshair2"></i>Object detection</button>
+        <button class="nav-item" data-page="motion"><i class="bi bi-activity"></i>Motion detection</button>
+        <button class="nav-item" data-page="tracking"><i class="bi bi-bullseye"></i>Object tracking</button>
+        <button class="nav-item" data-page="ocr"><i class="bi bi-fonts"></i>OCR text recognition</button>
+        <div class="nav-caption nav-section">SYSTEM</div>
+        <button class="nav-item" data-page="analytics"><i class="bi bi-bar-chart-line"></i>Results &amp; analytics</button>
+        <button class="nav-item" data-page="history"><i class="bi bi-clock-history"></i>Detection history</button>
+        <button class="nav-item" data-page="alerts"><i class="bi bi-bell"></i>Alerts</button>
+        <button class="nav-item" data-page="settings"><i class="bi bi-gear"></i>Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-card"><span class="status-pulse"></span><div><b>System operational</b><small>Local processing enabled</small></div></div>
+        <div class="profile"><div class="avatar">SV</div><div><b>Local workspace</b><small>Administrator</small></div><i class="bi bi-three-dots"></i></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+        <div class="crumb"><span>Workspace</span><i class="bi bi-chevron-right"></i><b id="pageCrumb">Dashboard</b></div>
+        <div class="top-actions">
+          <div class="system-pill"><span class="status-pulse"></span>All systems normal</div>
+          <button class="icon-button" id="refreshButton" title="Refresh dashboard"><i class="bi bi-arrow-clockwise"></i></button>
+          <div class="avatar top-avatar">SV</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> SUNDAY, NOVEMBER 29</div><h1>Good evening, <span class="gradient-text">Operator.</span></h1><p class="subheading">Your surveillance network is ready. Here’s the latest activity.</p></div>
+          <button class="button button-primary" data-goto="live"><i class="bi bi-broadcast"></i> Open live view</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon cyan"><i class="bi bi-crosshair2"></i></span><span class="stat-trend">SESSION</span></div><strong id="stat-objects">0</strong><span class="stat-label">Objects detected</span><div class="stat-foot"><span class="mini-bars cyan-bars"></span><span>YOLO inference</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon violet"><i class="bi bi-person-bounding-box"></i></span><span class="stat-trend">SESSION</span></div><strong id="stat-faces">0</strong><span class="stat-label">Faces detected</span><div class="stat-foot"><span class="mini-bars violet-bars"></span><span>Haar cascade</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon amber"><i class="bi bi-activity"></i></span><span class="stat-trend">SESSION</span></div><strong id="stat-motion">0</strong><span class="stat-label">Motion events</span><div class="stat-foot"><span class="mini-bars amber-bars"></span><span>Background subtractor</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon mint"><i class="bi bi-fonts"></i></span><span class="stat-trend">SESSION</span></div><strong id="stat-text">0</strong><span class="stat-label">Words extracted</span><div class="stat-foot"><span class="mini-bars mint-bars"></span><span>Tesseract OCR</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon blue"><i class="bi bi-camera-reels"></i></span><span class="stat-trend">SESSION</span></div><strong id="stat-videos">0</strong><span class="stat-label">Videos processed</span><div class="stat-foot"><span class="mini-bars blue-bars"></span><span>OpenCV pipeline</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon pink"><i class="bi bi-images"></i></span><span class="stat-trend">SESSION</span></div><strong id="stat-images">0</strong><span class="stat-label">Images processed</span><div class="stat-foot"><span class="mini-bars pink-bars"></span><span>Vision toolkit</span></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel live-panel">
+            <div class="panel-heading"><div><div class="panel-title">Live camera feed <span class="live-badge"><span></span> LIVE</span></div><p class="panel-desc">Real-time surveillance stream</p></div><button class="more-button" data-goto="live"><i class="bi bi-arrows-angle-expand"></i></button></div>
+            <div class="camera-preview" id="homeCamera"><div class="camera-placeholder"><div class="camera-rings"><i class="bi bi-camera-video"></i></div><b>Camera feed not started</b><span>Connect your camera to begin monitoring</span><button class="button button-outline" data-goto="live">Start surveillance</button></div><div class="camera-overlay"><span><i class="bi bi-record-circle"></i> CAM 01</span><span id="cameraClock">--:--:--</span></div></div>
+            <div class="camera-footer"><span><i class="bi bi-camera"></i> Local device</span><span class="quality-dot"></span><span>Waiting for connection</span><span class="spacer"></span><span>● 1080p</span></div>
+          </article>
+          <article class="panel activity-panel">
+            <div class="panel-heading"><div><div class="panel-title">Recent activity</div><p class="panel-desc">Latest events from your workspace</p></div><button class="text-button" data-goto="analytics">View all <i class="bi bi-arrow-up-right"></i></button></div>
+            <div class="activity-list" id="activityList"><div class="empty-state"><i class="bi bi-activity"></i><span>No activity yet</span><small>Run a vision module to see events here.</small></div></div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><div class="panel-title">Detection overview</div><p class="panel-desc">Current session totals</p></div><span class="period-tag">THIS SESSION</span></div>
+            <div class="chart-wrap"><div class="chart-ylabels"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div><div class="chart-area"><div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div><div class="bars" id="chartBars"></div><div class="chart-xlabels"><span>Objects</span><span>Faces</span><span>Motion</span><span>Text</span></div></div></div>
+            <div class="chart-legend"><span><i class="legend-dot cyan-dot"></i>Detections</span><span class="chart-total" id="chartTotal">0 total</span></div>
+          </article>
+          <article class="panel status-panel">
+            <div class="panel-heading"><div><div class="panel-title">System status</div><p class="panel-desc">Local services and capabilities</p></div><i class="bi bi-shield-check status-shield"></i></div>
+            <div class="status-row"><span class="status-service"><i class="bi bi-camera-video"></i> Camera</span><span class="service-state" id="cameraStatus">Not connected</span></div>
+            <div class="status-row"><span class="status-service"><i class="bi bi-cpu"></i> YOLO model</span><span class="service-state" id="yoloStatus">Ready on demand</span></div>
+            <div class="status-row"><span class="status-service"><i class="bi bi-eye"></i> Haar cascade</span><span class="service-state ready">Available</span></div>
+            <div class="status-row"><span class="status-service"><i class="bi bi-fonts"></i> Tesseract OCR</span><span class="service-state">Ready on demand</span></div>
+            <div class="system-note"><i class="bi bi-info-circle"></i><span>Model weights and OCR engine are loaded only when their features are used.</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-live">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> REAL-TIME MONITORING</div><h1>Live <span class="gradient-text">surveillance</span></h1><p class="subheading">Stream and analyze video from a connected local camera.</p></div><span class="live-badge large"><span></span> LIVE VIEW</span></div>
+        <div class="panel live-workspace"><div class="panel-heading"><div><div class="panel-title">Camera stream</div><p class="panel-desc">Camera index configured by CAMERA_INDEX (default 0)</p></div><div class="inline-controls"><select id="liveMode" class="select"><option value="detect">YOLO object detection</option><option value="faces">Face detection</option><option value="motion">Motion detection</option><option value="track">Object tracking</option></select><button class="button button-primary" id="liveStart"><i class="bi bi-play-fill"></i> Start feed</button><button class="button button-outline hidden" id="liveStop"><i class="bi bi-stop-fill"></i> Stop</button></div></div><div class="live-screen" id="liveScreen"><div class="camera-placeholder"><div class="camera-rings"><i class="bi bi-camera-video"></i></div><b>Ready to connect</b><span>Choose an analysis mode and start your camera feed.</span></div></div><div class="screen-foot"><span id="liveStatus"><i class="bi bi-circle-fill"></i> Camera idle</span><span>Video frames are processed locally</span></div></div>
+      </section>
+
+      <section class="page" id="page-processing">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> IMAGE LAB</div><h1>Image <span class="gradient-text">processing</span></h1><p class="subheading">Transform, enhance, and inspect uploaded images.</p></div></div>
+        <div class="panel workspace-panel"><div class="workspace-toolbar"><label class="file-button"><i class="bi bi-upload"></i> Upload image<input type="file" id="processingFile" accept="image/*"></label><select class="select" id="processingOperation"><option value="grayscale">Grayscale</option><option value="blur">Gaussian blur</option><option value="sharpen">Sharpen</option><option value="brightness">Adjust brightness</option><option value="contrast">Adjust contrast</option><option value="resize">Resize image</option><option value="histogram">Color histogram</option></select><div class="range-control hidden" id="processingValueWrap"><span id="processingValueLabel">Value</span><input id="processingValue" type="range" min="-100" max="100" value="25"><output id="processingValueOutput">25</output></div><button class="button button-primary" id="processImageButton" disabled><i class="bi bi-magic"></i> Process image</button></div><div class="compare-grid"><div class="image-slot" id="processingOriginal"><div class="upload-prompt"><i class="bi bi-image"></i><b>Original image</b><span>Upload an image to get started</span></div></div><div class="image-slot" id="processingResult"><div class="upload-prompt"><i class="bi bi-stars"></i><b>Processed output</b><span>Your result will appear here</span></div></div></div><div id="processingMeta" class="result-meta"></div></div>
+      </section>
+
+      <section class="page" id="page-segmentation">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> IMAGE LAB</div><h1>Image <span class="gradient-text">segmentation</span></h1><p class="subheading">Explore edges, threshold masks, contours, and color regions.</p></div></div>
+        <div class="panel workspace-panel"><div class="workspace-toolbar"><label class="file-button"><i class="bi bi-upload"></i> Upload image<input type="file" id="segmentationFile" accept="image/*"></label><select class="select" id="segmentationTechnique"><option value="canny">Canny edge detection</option><option value="binary">Binary threshold</option><option value="adaptive">Adaptive threshold</option><option value="otsu">Otsu threshold</option><option value="contours">Contour detection</option><option value="kmeans">K-means color regions</option></select><button class="button button-primary" id="segmentButton" disabled><i class="bi bi-bounding-box"></i> Segment image</button></div><div class="compare-grid"><div class="image-slot" id="segmentationOriginal"><div class="upload-prompt"><i class="bi bi-image"></i><b>Original image</b><span>Upload an image to get started</span></div></div><div class="image-slot" id="segmentationResult"><div class="upload-prompt"><i class="bi bi-bounding-box"></i><b>Segmented output</b><span>Choose a technique and run segmentation</span></div></div></div><div id="segmentationMeta" class="result-meta"></div></div>
+      </section>
+
+      <section class="page" id="page-features">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> IMAGE LAB</div><h1>Feature <span class="gradient-text">extraction</span></h1><p class="subheading">Inspect HOG descriptors and edge-based visual features.</p></div></div>
+        <div class="panel workspace-panel"><div class="workspace-toolbar"><label class="file-button"><i class="bi bi-upload"></i> Upload image<input type="file" id="featuresFile" accept="image/*"></label><button class="button button-primary" id="featuresButton" disabled><i class="bi bi-grid-3x3-gap"></i> Extract features</button></div><div class="feature-grid"><div class="image-slot" id="featuresOriginal"><div class="upload-prompt"><i class="bi bi-image"></i><b>Input image</b><span>Upload an image to get started</span></div></div><div class="image-slot" id="featuresVisualization"><div class="upload-prompt"><i class="bi bi-thermometer-half"></i><b>Gradient magnitude</b><span>Feature visualization will appear here</span></div></div><div class="image-slot" id="featuresEdges"><div class="upload-prompt"><i class="bi bi-bezier2"></i><b>Edge map</b><span>Edge extraction will appear here</span></div></div></div><div id="featuresMeta" class="result-meta"></div><div id="featuresChart" class="feature-chart"></div></div>
+      </section>
+
+      <section class="page" id="page-faces">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> DETECTION ENGINE</div><h1>Face <span class="gradient-text">detection</span></h1><p class="subheading">Detect frontal faces with OpenCV's Viola–Jones Haar cascade.</p></div></div>
+        <div class="panel workspace-panel"><div class="workspace-toolbar"><label class="file-button"><i class="bi bi-upload"></i> Upload image<input type="file" id="facesFile" accept="image/*"></label><button class="button button-primary" id="facesButton" disabled><i class="bi bi-person-bounding-box"></i> Detect faces</button><span class="count-pill hidden" id="facesCount"></span></div><div class="compare-grid"><div class="image-slot" id="facesOriginal"><div class="upload-prompt"><i class="bi bi-image"></i><b>Original image</b><span>Upload an image to get started</span></div></div><div class="image-slot" id="facesResult"><div class="upload-prompt"><i class="bi bi-person-bounding-box"></i><b>Face detection</b><span>Detected faces will be outlined</span></div></div></div></div>
+      </section>
+
+      <section class="page" id="page-objects">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> DETECTION ENGINE</div><h1>Object <span class="gradient-text">detection</span></h1><p class="subheading">Identify and locate objects using the Ultralytics YOLO model.</p></div><span class="model-chip"><i class="bi bi-cpu"></i> YOLOv8n · on demand</span></div>
+        <div class="panel workspace-panel"><div class="workspace-toolbar"><label class="file-button"><i class="bi bi-upload"></i> Upload image<input type="file" id="objectsFile" accept="image/*"></label><button class="button button-primary" id="objectsButton" disabled><i class="bi bi-crosshair2"></i> Detect objects</button><span class="count-pill hidden" id="objectsCount"></span></div><div class="compare-grid"><div class="image-slot" id="objectsOriginal"><div class="upload-prompt"><i class="bi bi-image"></i><b>Original image</b><span>Upload an image to get started</span></div></div><div class="image-slot" id="objectsResult"><div class="upload-prompt"><i class="bi bi-crosshair2"></i><b>Detection output</b><span>Object labels and boxes will appear here</span></div></div></div><div class="detections-list" id="detectionsList"></div></div>
+      </section>
+
+      <section class="page" id="page-motion">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> VIDEO ANALYTICS</div><h1>Motion <span class="gradient-text">detection</span></h1><p class="subheading">Find activity using background subtraction on uploaded video.</p></div></div>
+        <div class="panel workspace-panel"><div class="workspace-toolbar"><label class="file-button"><i class="bi bi-upload"></i> Upload video<input type="file" id="motionFile" accept="video/*"></label><button class="button button-primary" id="motionButton" disabled><i class="bi bi-activity"></i> Analyze motion</button></div><div class="video-results" id="motionResult"><div class="upload-prompt"><i class="bi bi-camera-reels"></i><b>Motion analysis</b><span>Upload a video to detect moving regions</span></div></div><div id="motionMeta" class="result-meta"></div></div>
+      </section>
+
+      <section class="page" id="page-tracking">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> VIDEO ANALYTICS</div><h1>Object <span class="gradient-text">tracking</span></h1><p class="subheading">Follow detected objects across video frames with YOLO tracking.</p></div></div>
+        <div class="panel workspace-panel"><div class="workspace-toolbar"><label class="file-button"><i class="bi bi-upload"></i> Upload video<input type="file" id="trackingFile" accept="video/*"></label><button class="button button-primary" id="trackingButton" disabled><i class="bi bi-bullseye"></i> Track objects</button></div><div class="video-results" id="trackingResult"><div class="upload-prompt"><i class="bi bi-camera-reels"></i><b>Tracking output</b><span>Upload a video to follow object identities</span></div></div><div id="trackingMeta" class="result-meta"></div></div>
+      </section>
+
+      <section class="page" id="page-ocr">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> TEXT INTELLIGENCE</div><h1>OCR text <span class="gradient-text">recognition</span></h1><p class="subheading">Extract readable text from images with Tesseract OCR.</p></div></div>
+        <div class="panel workspace-panel"><div class="workspace-toolbar"><label class="file-button"><i class="bi bi-upload"></i> Upload image<input type="file" id="ocrFile" accept="image/*"></label><button class="button button-primary" id="ocrButton" disabled><i class="bi bi-fonts"></i> Extract text</button></div><div class="ocr-grid"><div class="image-slot" id="ocrOriginal"><div class="upload-prompt"><i class="bi bi-image"></i><b>Source image</b><span>Upload an image to get started</span></div></div><div class="ocr-output"><div class="panel-title">Recognized text <span id="ocrCount" class="count-pill hidden"></span></div><pre id="ocrText">Extracted text will appear here.</pre></div></div></div>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PERSISTENT RECORDS</div><h1>Detection <span class="gradient-text">history</span></h1><p class="subheading">Stored locally in SQLite, with date and event-type filters.</p></div><a class="button button-outline" href="/api/history/export"><i class="bi bi-download"></i> Export CSV</a></div>
+        <div class="panel workspace-panel">
+          <div class="workspace-toolbar">
+            <select class="select" id="historyType"><option value="">All event types</option><option value="object">Object</option><option value="face">Face</option><option value="motion">Motion</option><option value="alert">Alert</option><option value="image">Image</option><option value="video">Video</option><option value="text">OCR</option></select>
+            <input class="select" type="date" id="historyDate" aria-label="Filter by date">
+            <button class="button button-primary" id="historyRefresh"><i class="bi bi-arrow-clockwise"></i> Apply filters</button>
+          </div>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>Time</th><th>Type</th><th>Source</th><th>Details</th><th></th></tr></thead><tbody id="historyTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-alerts">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> RULE-BASED ALERTS</div><h1>Surveillance <span class="gradient-text">alerts</span></h1><p class="subheading">Alerts are created only when the configured detection rules are matched.</p></div><button class="button button-outline" id="alertsRefresh"><i class="bi bi-arrow-clockwise"></i> Refresh</button></div>
+        <div class="panel workspace-panel"><div class="activity-list" id="alertsList"></div></div>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SESSION INSIGHTS</div><h1>Results &amp; <span class="gradient-text">analytics</span></h1><p class="subheading">A live view of detections and processing activity in this session.</p></div><button class="button button-outline" id="analyticsRefresh"><i class="bi bi-arrow-clockwise"></i> Refresh</button></div>
+        <div class="stats-grid analytics-stats"></div><div class="panel analytics-panel"><div class="panel-heading"><div><div class="panel-title">Activity timeline</div><p class="panel-desc">Recent locally processed events</p></div></div><div class="activity-list analytics-list" id="analyticsList"></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PREFERENCES</div><h1>System <span class="gradient-text">settings</span></h1><p class="subheading">Changes are saved to a local settings file.</p></div></div>
+        <div class="settings-grid">
+          <article class="panel settings-card"><div class="settings-icon"><i class="bi bi-sliders2"></i></div><div><div class="panel-title">Detection</div><label class="setting-field">Confidence threshold <input id="settingsConfidence" type="range" min="0.05" max="0.95" step="0.05" value="0.25"><output id="settingsConfidenceValue">25%</output></label><label class="setting-field">Camera index <input id="settingsCamera" type="number" min="0" max="10" value="0"></label></div></article>
+          <article class="panel settings-card"><div class="settings-icon violet"><i class="bi bi-crosshair2"></i></div><div><div class="panel-title">Monitored classes</div><p class="panel-desc">YOLO classes selected for detection and alerts.</p><div class="class-checks" id="settingsClasses"></div></div></article>
+          <article class="panel settings-card"><div class="settings-icon amber"><i class="bi bi-bounding-box"></i></div><div><div class="panel-title">Restricted zone</div><p class="panel-desc">Coordinates are in pixels on the source frame. Use 0 width or height to disable.</p><div class="zone-grid"><label>X <input id="zoneX" type="number" min="0" value="0"></label><label>Y <input id="zoneY" type="number" min="0" value="0"></label><label>Width <input id="zoneWidth" type="number" min="0" value="0"></label><label>Height <input id="zoneHeight" type="number" min="0" value="0"></label></div></div></article>
+          <article class="panel settings-card"><div class="settings-icon mint"><i class="bi bi-bell"></i></div><div><div class="panel-title">Alert rules</div><p class="panel-desc">Generate alerts when selected objects or a person inside the restricted zone is detected.</p><label class="setting-field"><input id="settingsAlertEnabled" type="checkbox" checked> Alerts enabled</label><button class="button button-primary" id="settingsSave"><i class="bi bi-save"></i> Save settings</button></div></article>
+        </div>
+      </section>
+
+      <footer class="footer"><span>© 2026 Sentinel Vision Intelligence</span><span>Local-first computer vision <i class="bi bi-shield-lock"></i></span></footer>
+    </main>
+  </div>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "confidence": 0.25,
+  "camera_index": 0,
+  "selected_classes": [
+    "person",
+    "backpack",
+    "suitcase",
+    "bicycle",
+    "car",
+    "motorcycle"
+  ],
+  "restricted_zone": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0
+  },
+  "alert_enabled": true
+}
